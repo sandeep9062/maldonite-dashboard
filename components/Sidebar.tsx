@@ -17,6 +17,7 @@ import {
   LogoutOutlined,
   MenuUnfoldOutlined,
   MenuFoldOutlined,
+  FileTextOutlined,
 } from "@ant-design/icons";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -50,6 +51,7 @@ export const Sidebar: React.FC = () => {
   const getSelectedKey = () => {
     if (pathname === "/") return "home";
     if (pathname.startsWith("/enqueries")) return "enqueries";
+    if (pathname.startsWith("/quote-requests")) return "quote-requests";
     if (pathname.startsWith("/leads")) return "leads";
     if (pathname.startsWith("/clients")) return "clients";
     if (pathname.startsWith("/maldo")) return "maldo";
@@ -70,6 +72,11 @@ export const Sidebar: React.FC = () => {
       key: "enqueries",
       icon: <QuestionCircleOutlined />,
       label: <Link href="/enqueries">Enquiries</Link>,
+    },
+    {
+      key: "quote-requests",
+      icon: <FileTextOutlined />,
+      label: <Link href="/quote-requests">Quote Requests</Link>,
     },
     {
       key: "services",

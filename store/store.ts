@@ -14,6 +14,7 @@ import { servicesApi } from "@/services/servicesApi";
 import { leadApi } from "@/services/leadApi";
 import { authApi } from "@/services/authApi";
 import { careerApi } from "@/services/careerApi";
+import { quoteRequestApi } from "@/services/quoteRequestApi";
 
 const store = configureStore({
   reducer: {
@@ -30,6 +31,7 @@ const store = configureStore({
     [leadApi.reducerPath]: leadApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
     [careerApi.reducerPath]: careerApi.reducer,
+    [quoteRequestApi.reducerPath]: quoteRequestApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
@@ -46,6 +48,7 @@ const store = configureStore({
       leadApi.middleware,
       authApi.middleware,
       careerApi.middleware,
+      quoteRequestApi.middleware,
     ]),
   devTools: process.env.NODE_ENV !== "production", // ✅ enable Redux DevTools in development
 });
